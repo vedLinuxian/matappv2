@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IIT-JEE Foundation Math Practice (Advanced)</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --font-sans: 'Inter', sans-serif;
+            --primary-rgb: 79, 70, 229;
+        }
+
+        html {
+            --color-primary: #4f46e5;
+            --color-primary-hover: #4338ca;
+            --color-bg: #f8fafc;
+            --color-surface: #ffffff;
+            --color-border: #e2e8f0;
+            --color-text-primary: #0f172a;
+            --color-text-secondary: #64748b;
+            --color-text-muted: #94a3b8;
+            --color-success: #16a34a;
+            --color-highlight-bg: #f1f5f9;
+        }
+        html.dark {
+            --color-primary: #818cf8;
+            --color-primary-hover: #a5b4fc;
+            --color-bg: #0f172a;
+            --color-surface: #1e293b;
+            --color-border: #334155;
+            --color-text-primary: #f8fafc;
+            --color-text-secondary: #94a3b8;
+            --color-text-muted: #64748b;
+            --color-success: #4ade80;
+            --color-highlight-bg: #334155;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--color-bg);
+            color: var(--color-text-primary);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .katex { font-size: 1.1em !important; }
+        .toggle-checkbox:checked + .toggle-label { background-color: rgb(var(--primary-rgb)); }
+        #settings-menu { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .loader-spinner { animation: spin 1s ease-in-out infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        @media print {
+            body { 
+                -webkit-print-color-adjust: exact !important; 
+                print-color-adjust: exact !important;
+            }
+            html {
+                --color-primary: #4f46e5 !important;
+                --color-bg: #ffffff !important;
+                --color-surface: #ffffff !important;
+                --color-border: #e2e8f0 !important;
+                --color-text-primary: #0f172a !important;
+                --color-text-secondary: #64748b !important;
+                --color-success: #16a34a !important;
+                --color-highlight-bg: #f1f5f9 !imporant;
+            }
+            .no-print { display: none !important; }
+            main { margin: 0 !important; padding: 0 !important; }
+            .sheet-wrapper {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 1cm !important;
+                break-inside: avoid;
+            }
+            .problem-list.two-col-layout { columns: 2; column-gap: 1.5cm; }
+            .answer-key { page-break-before: always !important; display: block !important; }
+            #watermark-container { display: block !important; }
+            .watermark-item { opacity: 0.08 !important; }
+        }
+    </style>
+</head>
+<body class="overflow-hidden">
+
+    <div id="loader-overlay" class="fixed inset-0 bg-black/70 z-[9999] flex-col items-center justify-center text-white no-print hidden">
+        <div class="loader-spinner w-12 h-12 border-4 border-white/30 border-t-white rounded-full"></div>
+        <div id="loader-text" class="mt-4 font-medium">Generating...</div>
+        <div class="w-52 h-2 bg-white/20 rounded-full mt-4 overflow-hidden">
+            <div id="loader-progress" class="h-full bg-[var(--color-primary)] transition-all duration-300" style="width: 0%;"></div>
+        </div>
+    </div>
+
+    <div id="watermark-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+    <div id="menu-backdrop" class="fixed inset-0 bg-black/60 z-40 hidden"></div>
+    
+    <aside id="settings-menu" class="fixed top-0 left-0 bottom-0 h-full w-[380px] max-w-[90vw] bg-[var(--color-surface)] border-r border-[var(--color-border)] shadow-xl z-50 flex flex-col -translate-x-full">
+        <div class="flex items-center justify-between p-4 border-b border-[var(--color-border)]">
+            <div class="flex items-center gap-2">
+                 <svg class="text-[var(--color-primary)] w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                <h2 class="text-lg font-bold text-[var(--color-text-primary)]">IIT-JEE Foundation Controls</h2>
+            </div>
+            <button id="close-menu-btn" class="p-1 rounded-md text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-highlight-bg)] transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+
+        <div class="flex-1 p-4 overflow-y-auto" id="controls-form"></div>
+        
+        <div class="p-4 border-t border-[var(--color-border)] bg-[var(--color-surface)]/80 backdrop-blur-sm">
+            <button id="btn-generate" class="w-full bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-all duration-200 transform active:scale-95">
+                <svg id="generate-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                <span id="generate-text">Generate Worksheet</span>
+            </button>
+            <button id="btn-reset" class="w-full text-center text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] mt-3 transition-colors">
+                Reset to Defaults
+            </button>
+        </div>
+    </aside>
+
+    <div class="h-screen flex flex-col">
+        <header class="h-16 flex-shrink-0 bg-[var(--color-surface)]/80 backdrop-blur-sm border-b border-[var(--color-border)] flex items-center justify-between px-4 sm:px-6 no-print z-30">
+            <div class="flex items-center gap-3">
+                <button id="open-menu-btn" class="p-2 rounded-md text-[var(--color-text-secondary)] hover:bg-[var(--color-highlight-bg)] transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <div class="flex items-center gap-2">
+                    <svg class="w-7 h-7 text-[var(--color-primary)]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                    <span class="text-xl font-bold text-[var(--color-text-primary)] hidden sm:inline">IIT-JEE Foundation Math</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="btn-toggle-answers" class="p-2 rounded-md text-[var(--color-text-secondary)] hover:bg-[var(--color-highlight-bg)] transition-colors" title="Toggle Answer Key">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                </button>
+                <button id="btn-print" class="p-2 rounded-md text-[var(--color-text-secondary)] hover:bg-[var(--color-highlight-bg)] transition-colors" title="Print">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                </button>
+                <button id="btn-theme" class="p-2 rounded-md text-[var(--color-text-secondary)] hover:bg-[var(--color-highlight-bg)] transition-colors" title="Toggle Theme"></button>
+            </div>
+        </header>
+
+        <main id="main-content" class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+            <div class="max-w-5xl mx-auto">
+                <div id="sheet-container">
+                    <div id="welcome-screen" class="text-center py-16 px-6 bg-[var(--color-surface)] rounded-2xl shadow-sm border border-[var(--color-border)]">
+                        <div class="inline-block p-4 bg-indigo-100 dark:bg-indigo-500/20 rounded-2xl">
+                            <svg class="w-12 h-12 text-[var(--color-primary)]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                        </div>
+                        <h1 class="mt-6 text-3xl sm:text-4xl font-extrabold text-[var(--color-text-primary)] tracking-tight">IIT-JEE Foundation Math Practice</h1>
+                        <p class="mt-4 max-w-xl mx-auto text-lg text-[var(--color-text-secondary)]">Your personal worksheet generator for Class 8 IIT-JEE Foundation.</p>
+                        <p class="mt-2 text-[var(--color-text-muted)]">Open the control panel to configure your worksheet and click 'Generate' to begin.</p>
+                        <button id="open-menu-welcome" class="mt-8 bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-white font-bold py-3 px-6 rounded-lg flex items-center justify-center gap-2 transition-all duration-200 transform active:scale-95 mx-auto">Get Started</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module">
+        // ========================================
+        // MODULE 1: APP STATE & CONFIGURATION
+        // ========================================
+        const defaultConfig = {
+            title: 'IIT-JEE Foundation Practice',
+            difficulty: 2,
+            count: 20,
+            variants: 1,
+            twoColumns: true,
+            includeKey: true,
+            seed: '',
+            watermarkText: '',
+            topics: {
+                // Unit 1: Number System
+                t_numbers: {on:true, w:2}, 
+                t_fractions: {on:true, w:2}, 
+                t_hcf_lcm: {on:true, w:1},
+                t_sq_roots: {on:true, w:1}, 
+                t_exponents: {on:true, w:2}, 
+                t_surds: {on:true, w:1},
+                // Unit 2: Algebra
+                t_algebraic_exp: {on:true, w:2}, 
+                t_factorization: {on:true, w:2}, 
+                t_poly_hcf_lcm: {on:false, w:1},
+                t_linear_eq: {on:true, w:2}, 
+                t_sim_linear_eq: {on:true, w:2}, 
+                t_quadratic_eq: {on:true, w:2},
+                t_linear_ineq: {on:false, w:1}, 
+                t_matrices: {on:false, w:1},
+                // Unit 3: Commercial Mathematics
+                t_ratio_prop: {on:true, w:1}, 
+                t_percentage: {on:true, w:1}, 
+                t_average: {on:true, w:1},
+                t_simple_int: {on:true, w:1}, 
+                t_compound_int: {on:true, w:1}, 
+                t_time_work: {on:true, w:2},
+                t_dist_time_speed: {on:true, w:2},
+                // Unit 4: Geometry
+                t_triangles: {on:true, w:1}, 
+                t_polygons: {on:false, w:1}, 
+                t_circles: {on:false, w:1},
+                // Unit 5: Mensuration
+                t_area_perimeter: {on:true, w:1}, 
+                t_rhombus_trap: {on:true, w:1}, 
+                t_vol_surface: {on:true, w:1},
+                // Unit 6: Statistics
+                t_data_handling: {on:true, w:1}, 
+                t_probability: {on:true, w:1},
+                // Unit 7: Sets
+                t_sets: {on:false, w:1},
+                // Unit 8: Co-ordinate Geometry
+                t_coord_geo: {on:true, w:1},
+                // Unit 9: Trigonometry
+                t_trig_ratios: {on:true, w:1}, 
+                t_trig_std_angles: {on:false, w:1}, 
+                t_trig_apps: {on:false, w:1},
+            }
+        };
+
+        // ========================================
+        // MODULE 2: UTILITIES & SAFE EVALUATOR
+        // ========================================
+        const Utils = {
+            seeded: (s) => { let h = 1779033703 ^ s.length; for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } const m = (s) => () => { let t = s += 1831565813; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; return m(h); },
+            randInt: (r, n, x) => Math.floor(r() * (x - n + 1)) + n,
+            randFloat: (r, n, x) => r() * (x - n) + n,
+            round: (n, p = 2) => parseFloat(n.toFixed(p)),
+            choice: (r, a) => a[Math.floor(r() * a.length)],
+            gcd: (a, b) => b ? Utils.gcd(b, a % b) : Math.abs(a),
+            lcm: (a, b) => (a === 0 || b === 0) ? 0 : Math.abs(a * b) / Utils.gcd(a, b),
+            simplifyFraction: (n, d) => { if (d === 0) return [n, d]; const g = Utils.gcd(n, d); let num = n / g; let den = d / g; if (den < 0) { num = -num; den = -den; } return [num, den]; },
+            fracToStr: (n, d, m = true) => { if (d === 0) return "\\text{undefined}"; if (n === 0) return "0"; const [num, den] = Utils.simplifyFraction(n, d); if (den === 1) return String(num); if (m && Math.abs(num) > den) { const s = num / den < 0 ? '-' : ''; const w = Math.floor(Math.abs(num) / den); const rem = Math.abs(num) % den; return rem === 0 ? `${s}${w}` : `${s}${w}\\frac{${rem}}{${den}}`; } return `\\frac{${num}}{${den}}`; },
+            t: v => ({ type: 'text', value: v }),
+            m: v => ({ type: 'math', value: v }),
+            
+            safeEvaluate: (expr) => {
+                try {
+                    // Sanitize the expression
+                    expr = String(expr).replace(/\s+/g, '').replace(/\\times/g, '*').replace(/\\div/g, '/');
+                    // Allow only safe characters: digits, operators, parentheses, decimal point
+                    if (/[^0-9+\-*/().]/.test(expr)) {
+                        console.warn("SafeEvaluate Blocked: Unsafe characters in expression", expr);
+                        return NaN;
+                    }
+                    // Prevent function constructor attacks
+                    if (/constructor|prototype|__proto__/.test(expr)) {
+                        console.warn("SafeEvaluate Blocked: Potential prototype pollution", expr);
+                        return NaN;
+                    }
+                    // Evaluate using a safer Function constructor
+                    return new Function(`return ${expr}`)();
+                } catch (e) {
+                    console.error("SafeEvaluate Error:", e.message, "for expression:", expr);
+                    return NaN;
+                }
+            },
+        };
+        
+        // ========================================
+        // MODULE 3: IIT-JEE FOUNDATION PROBLEM LIBRARY
+        // ========================================
+        const ProblemLibrary = {};
+
+        const problemGenerators = {
+            // Unit 1: Number System
+            makeNumbers(r, l) {
+                // Based on Q Bank 1, Q17 (Divisibility by 88)
+                let q = Utils.randInt(r, 1, 9);
+                let p = Utils.randInt(r, 1, 9);
+                let base_num = Utils.randInt(r, 10, 99) * 10000;
+                let mid_num = Utils.randInt(r, 10, 99) * 10;
+                let num = base_num + p*1000 + mid_num + q;
+                let num_str_template = `${String(base_num).slice(0,2)}p${String(mid_num).slice(0,2)}q`;
+
+                while(num % 88 !== 0) {
+                    q = Utils.randInt(r, 1, 9);
+                    p = Utils.randInt(r, 1, 9);
+                    num = base_num + p*1000 + mid_num + q;
+                }
+                const q_ans = num % 10;
+                const p_ans = (num % 10000 - (num % 1000)) / 1000;
+                const last_three = String(mid_num + q_ans);
+
+                return {
+                    text: [Utils.t(`If the six-digit number ${num_str_template} is divisible by 88, find the values of p and q.`)],
+                    answer: `p=${p_ans}, q=${q_ans}`,
+                    steps: [
+                        {text: `A number divisible by 88 must be divisible by both 8 and 11.`, formula: `88 = 8 \\times 11`},
+                        {text: `For divisibility by 8, the last three digits '${String(mid_num).slice(0,2)}q' must be divisible by 8.`, formula: `"${String(mid_num).slice(0,2)}q" \\implies ${mid_num} + q`},
+                        {text: `Testing values for q from 0-9, we find that ${mid_num + q_ans} is divisible by 8. So, q=${q_ans}.`, formula: `${mid_num + q_ans} \\div 8 = ${ (mid_num + q_ans) / 8 }`},
+                        {text: `Now the number is ${num_str_template.replace('q', q_ans)}. For divisibility by 11, the difference between the sum of alternate digits must be 0 or a multiple of 11.`, formula: `( ${num_str_template[0]} + p + ${num_str_template[4]} ) - ( ${num_str_template[1]} + ${num_str_template[3]} + ${q_ans} ) = 11k`},
+                        {text: `( ${parseInt(num_str_template[0]) + parseInt(num_str_template[4])} + p) - ${parseInt(num_str_template[1]) + parseInt(num_str_template[3]) + q_ans} = ${parseInt(num_str_template[0]) + parseInt(num_str_template[4]) - (parseInt(num_str_template[1]) + parseInt(num_str_template[3]) + q_ans)} + p`},
+                        {text: `For this to be a multiple of 11, $p$ must be ${p_ans}.`, formula: `${parseInt(num_str_template[0]) + parseInt(num_str_template[4]) - (parseInt(num_str_template[1]) + parseInt(num_str_template[3]) + q_ans) + p_ans} = 0 \\text{ or } 11`},
+                        {text: `So, the values are $p=${p_ans}$ and $q=${q_ans}$.`, formula: `p=${p_ans}, q=${q_ans}`}
+                    ]
+                };
+            },
+            makeFractions(r, l) {
+                // Based on Solved Example 3, Chapter 2
+                const expr = `\\frac{2x}{1+\\frac{1}{1+\\frac{x}{1-x}}}`;
+                return {
+                    text: [Utils.t('If '), Utils.m(`${expr} = 1`), Utils.t(', find the value of x.')],
+                    answer: `x = \\frac{2}{3}`,
+                    steps: [
+                        {text: `Start simplifying the most nested fraction.`, formula: `1+\\frac{x}{1-x} = \\frac{1-x+x}{1-x} = \\frac{1}{1-x}`},
+                        {text: `Substitute back and simplify the next level.`, formula: `1+\\frac{1}{\\frac{1}{1-x}} = 1+(1-x) = 2-x`},
+                        {text: `Substitute again into the main expression.`, formula: `\\frac{2x}{2-x} = 1`},
+                        {text: `Solve the linear equation for x.`, formula: `2x = 2-x \\implies 3x=2 \\implies x=\\frac{2}{3}`},
+                    ]
+                };
+            },
+             makeHcfLcm(r, l) {
+                // Based on Question Bank 3, Q2
+                const soldiers = Utils.choice(r, [900, 3600, 8100]);
+                const factors = {900: '10, 15, 18', 3600: '12, 18, 20', 8100: '15, 18, 27'};
+                const choices = factors[soldiers];
+                const nums = choices.split(',').map(s => parseInt(s.trim()));
+                const lcm = Utils.lcm(Utils.lcm(nums[0], nums[1]), nums[2]);
+
+                return {
+                    text: [Utils.t(`A General can draw up his soldiers in the rows of ${choices} soldiers and he can also draw them up in the form of a solid square. Find the least number of soldiers with the general.`)],
+                    answer: String(soldiers),
+                    steps: [
+                        {text: `First, find the LCM of the row numbers to find the minimum number of soldiers required for row formation.`, formula: `LCM(${choices}) = ${lcm}`},
+                        {text: `The number of soldiers must also be a perfect square. We need to find the smallest multiple of ${lcm} that is a perfect square.`, formula: `${lcm} \\times k = n^2`},
+                        {text: `Prime factorization of ${lcm} will reveal which prime factors need to be multiplied to make it a perfect square. The answer is ${soldiers}.`, formula: `\\sqrt{${soldiers}} = ${Math.sqrt(soldiers)}`}
+                    ]
+                };
+            },
+            makeSqRoots(r, l) {
+                // Based on Q bank 4, Q7
+                const root13 = 3.605;
+                const root130 = 11.40;
+                return {
+                    text: [Utils.t(`Assume that $\\sqrt{13} \\approx 3.605$ and $\\sqrt{130} \\approx 11.40$. Find the value of `), Utils.m(`\\sqrt{1.3} + \\sqrt{1300} + \\sqrt{0.013}`)],
+                    answer: `37.304`,
+                    steps: [
+                        {text: `Express each term using $\\sqrt{13}$ or $\\sqrt{130}$.`, formula: `\\sqrt{\\frac{130}{100}} + \\sqrt{13 \\times 100} + \\sqrt{\\frac{130}{10000}}`},
+                        {text: `Simplify the expressions by taking out the roots of the perfect square denominators.`, formula: `\\frac{\\sqrt{130}}{10} + 10\\sqrt{13} + \\frac{\\sqrt{130}}{100}`},
+                        {text: `Substitute the given approximate values.`, formula: `\\frac{11.40}{10} + 10(3.605) + \\frac{11.40}{100}`},
+                        {text: `Calculate the final sum.`, formula: `1.14 + 36.05 + 0.114 = 37.304`}
+                    ]
+                };
+            },
+            makeExponents(r, l) {
+                // Based on Q Bank 5, Q4
+                return {
+                    text: [Utils.t(`Simplify: `), Utils.m(`\\frac{1}{(216)^{-2/3}} + \\frac{1}{(256)^{-3/4}} + \\frac{1}{(243)^{-1/5}}`)],
+                    answer: `103`,
+                    steps: [
+                        {text: `Use the rule $1/a^{-n} = a^n$ for each term.`, formula: `(216)^{2/3} + (256)^{3/4} + (243)^{1/5}`},
+                        {text: `Express the bases as powers of their prime factors.`, formula: `(6^3)^{2/3} + (4^4)^{3/4} + (3^5)^{1/5}`},
+                        {text: `Use the rule $(a^m)^n = a^{mn}$ to simplify the exponents.`, formula: `6^{(3 \\times 2/3)} + 4^{(4 \\times 3/4)} + 3^{(5 \\times 1/5)}`},
+                        {text: `This simplifies to:`, formula: `6^2 + 4^3 + 3^1`},
+                        {text: `Calculate the final value.`, formula: `36 + 64 + 3 = 103`}
+                    ]
+                };
+            },
+            makeSurds(r, l) {
+                // Based on Ch 6, Solved Example 10
+                const final_expr = `\\frac{1}{3-\\sqrt{8}} - \\frac{1}{\\sqrt{8}-\\sqrt{7}} + \\frac{1}{\\sqrt{7}-\\sqrt{6}} - \\frac{1}{\\sqrt{6}-\\sqrt{5}} + \\frac{1}{\\sqrt{5}-2}`;
+                
+                return {
+                    text: [Utils.t('Find the value of the expression: '), Utils.m(final_expr)],
+                    answer: '5',
+                    steps: [
+                        {text: `We will rationalize the denominator (R.D.) of each term.`, formula: `\\text{Term 1: } \\frac{1}{3-\\sqrt{8}} = \\frac{1(3+\\sqrt{8})}{(3-\\sqrt{8})(3+\\sqrt{8})} = \\frac{3+\\sqrt{8}}{9-8} = 3+\\sqrt{8}`},
+                        {text: `R.D. Term 2:`, formula: `\\frac{1}{\\sqrt{8}-\\sqrt{7}} = \\frac{1(\\sqrt{8}+\\sqrt{7})}{(\\sqrt{8}-\\sqrt{7})(\\sqrt{8}+\\sqrt{7})} = \\frac{\\sqrt{8}+\\sqrt{7}}{8-7} = \\sqrt{8}+\\sqrt{7}`},
+                        {text: `R.D. Term 3:`, formula: `\\frac{1}{\\sqrt{7}-\\sqrt{6}} = \\frac{\\sqrt{7}+\\sqrt{6}}{7-6} = \\sqrt{7}+\\sqrt{6}`},
+                        {text: `R.D. Term 4:`, formula: `\\frac{1}{\\sqrt{6}-\\sqrt{5}} = \\frac{\\sqrt{6}+\\sqrt{5}}{6-5} = \\sqrt{6}+\\sqrt{5}`},
+                        {text: `R.D. Term 5:`, formula: `\\frac{1}{\\sqrt{5}-2} = \\frac{\\sqrt{5}+2}{5-4} = \\sqrt{5}+2`},
+                        {text: `Now substitute these back into the expression, paying attention to the signs.`, formula: `(3+\\sqrt{8}) - (\\sqrt{8}+\\sqrt{7}) + (\\sqrt{7}+\\sqrt{6}) - (\\sqrt{6}+\\sqrt{5}) + (\\sqrt{5}+2)`},
+                        {text: `The terms cancel out in a telescoping series.`, formula: `3 + \\sqrt{8} - \\sqrt{8} - \\sqrt{7} + \\sqrt{7} + \\sqrt{6} - \\sqrt{6} - \\sqrt{5} + \\sqrt{5} + 2`},
+                        {text: `Only the first and last numbers remain.`, formula: `3 + 2 = 5`}
+                    ]
+                };
+            },
+            // Unit 2: Algebra
+            makeAlgebraicExp(r, l) {
+                // Based on Solved Example 5, Ch 7
+                const a_minus_1_a_val = Utils.randInt(r, 2, 7);
+                const a2_val = a_minus_1_a_val * a_minus_1_a_val + 2;
+                const val = a2_val * a2_val - 2;
+                
+                const final_ans = Math.pow(a_minus_1_a_val, 3) + 3 * a_minus_1_a_val;
+
+                return {
+                    text: [Utils.t(`If $a^4 + \\frac{1}{a^4} = ${val}$, find the value of $a^3 - \\frac{1}{a^3}$.`)],
+                    answer: String(final_ans),
+                    steps: [
+                        {text: `Start with the given equation.`, formula: `a^4 + \\frac{1}{a^4} = ${val}`},
+                        {text: `Add 2 to both sides to complete the square for $(a^2 + 1/a^2)^2$.`, formula: `a^4 + 2 + \\frac{1}{a^4} = ${val+2} \\implies (a^2+\\frac{1}{a^2})^2 = ${val+2}`},
+                        {text: `Take the square root.`, formula: `a^2+\\frac{1}{a^2} = \\sqrt{${val+2}} = ${a2_val}`},
+                        {text: `Subtract 2 from both sides to complete the square for $(a - 1/a)^2$.`, formula: `a^2 - 2 + \\frac{1}{a^2} = ${a2_val-2} \\implies (a-\\frac{1}{a})^2 = ${a2_val-2}`},
+                        {text: `Take the square root.`, formula: `a-\\frac{1}{a} = \\sqrt{${a2_val-2}} = ${a_minus_1_a_val}`},
+                        {text: `Use the identity $(x-y)^3 = x^3 - y^3 - 3xy(x-y)$. Let $x=a$ and $y=1/a$.`, formula:`(a-\\frac{1}{a})^3 = a^3 - \\frac{1}{a^3} - 3(a)(\\frac{1}{a})(a-\\frac{1}{a})`},
+                        {text: `Rearrange to solve for $a^3 - 1/a^3$.`, formula:`a^3 - \\frac{1}{a^3} = (a-\\frac{1}{a})^3 + 3(a-\\frac{1}{a})`},
+                        {text: `Substitute the value of $(a - 1/a)$.`, formula: `(${a_minus_1_a_val})^3 + 3(${a_minus_1_a_val}) = ${final_ans}`}
+                    ]
+                };
+            },
+            makeFactorization(r, l) {
+                let root1 = Utils.randInt(r, 1, 5*l);
+                let root2 = Utils.randInt(r, -5*l, -1);
+                const b = root1 + root2;
+                const c = root1 * root2;
+                const expr = `x^2 ${b >= 0 ? '+' : '-'} ${Math.abs(b)}x ${c >= 0 ? '+' : '-'} ${Math.abs(c)}`;
+                const ans = `(x + ${root1})(x ${root2 >= 0 ? '+' : ''} ${root2})`;
+                return { 
+                    text: [Utils.t('Factorize: '), Utils.m(expr)], 
+                    answer: ans, 
+                    steps:[
+                        {text: `We need to find two numbers that sum to ${b} and multiply to ${c}.`, formula: `p+q=${b}, p \\times q=${c}`}, 
+                        {text:`By inspection or trial, the numbers are ${root1} and ${root2}.`, formula: `${root1} + (${root2}) = ${b}, ${root1} \\times (${root2}) = ${c}`},
+                        {text:`Rewrite the middle term using these numbers.`, formula: `x^2 + ${root1}x + (${root2})x + ${c}`},
+                        {text:`Factor by grouping.`, formula: `x(x+${root1}) ${root2}(x+${root1})`},
+                        {text:`The final factored form is:`, formula: ans}
+                    ]
+                };
+            },
+            makePolyHcfLcm(r, l) {
+                // Based on Ch 9, Solved Example 2
+                const r1 = Utils.randInt(r, -5, -1);
+                const r2 = Utils.randInt(r, 2, 5);
+                const r3 = r2; // Common root
+                const r4 = -r2; // For (x^2 - 9)
+                
+                const b1 = -(r1+r2);
+                const c1 = r1*r2;
+                const p1 = `x^2 ${b1 > 0 ? '+': ''}${b1}x ${c1 > 0 ? '+': ''}${c1}`;
+                const p1_factored = `(x+${r1})(x+${r2})`;
+
+                const p2 = `x^2 - ${r2*r2}`;
+                const p2_factored = `(x+${r2})(x-${r2})`;
+                
+                return {
+                    text: [Utils.t(`Find the HCF of $${p1}$ and $${p2}$.`)],
+                    answer: `x + ${r2}`,
+                    steps: [
+                        {text: `First, factorize the polynomial $${p1}$.`, formula: `${p1} = ${p1_factored}`},
+                        {text: `Next, factorize the polynomial $${p2}$ using the difference of squares.`, formula: `${p2} = ${p2_factored}`},
+                        {text: `The Highest Common Factor (HCF) is the product of all common factors.`, formula: `\\text{Common Factor} = (x + ${r2})`},
+                        {text: `Therefore, the HCF is $(x+${r2})$.`, formula: `HCF = x+${r2}`}
+                    ]
+                };
+            },
+             makeLinearEq(r, l) {
+                const xVal = Utils.randInt(r, -5 * l, 5 * l);
+                let a=Utils.randInt(r,2,5*l);
+                let b=Utils.randInt(r,-10*l,10*l);
+                if (a===0) a=1;
+                const c=a*xVal+b;
+                const eq=`${a}x ${b>=0?'+':'-'} ${Math.abs(b)} = ${c}`; 
+                return { 
+                    text: [Utils.t('Solve for x: '), Utils.m(eq)], 
+                    answer: `x=${xVal}`, 
+                    steps: [
+                        {text:'The goal is to isolate the variable x.', formula: eq},
+                        {text:'Move the constant term to the other side of the equation.', formula:`${a}x = ${c} ${-b>=0?'+':'-'} ${Math.abs(b)} \\implies ${a}x = ${c-b}`}, 
+                        {text:'Divide by the coefficient of x to find the solution.', formula:`x=\\frac{${c-b}}{${a}} = ${xVal}`}
+                    ] 
+                };
+             },
+             makeSimultaneousLinearEq(r, l) {
+                // Based on Ch 11, Solved Example 9
+                const c_cost = Utils.randInt(r, 50, 150);
+                const t_cost = Utils.randInt(r, 100, 300);
+                const c1 = Utils.randInt(r, 2, 5);
+                const t1 = Utils.randInt(r, 2, 5);
+                let c2 = Utils.randInt(r, 2, 5);
+                let t2 = Utils.randInt(r, 2, 5);
+                while (c1*t2 === c2*t1) { // Ensure equations are not parallel
+                    c2 = Utils.randInt(r, 2, 5);
+                    t2 = Utils.randInt(r, 2, 5);
+                }
+                const cost1 = c1 * c_cost + t1 * t_cost;
+                const cost2 = c2 * c_cost + t2 * t_cost;
+                
+                const c3 = Utils.randInt(r, 1, 3);
+                const t3 = Utils.randInt(r, 1, 3);
+                const ans_cost = c3 * c_cost + t3 * t_cost;
+
+                return {
+                    text: [Utils.t(`${c1} chairs and ${t1} tables cost Rs ${cost1}. ${c2} chairs and ${t2} tables cost Rs ${cost2}. What is the cost of ${c3} chairs and ${t3} tables?`)],
+                    answer: `Rs ${ans_cost}`,
+                    steps: [
+                        {text: `Let $c$ be the cost of one chair and $t$ be the cost of one table.`, formula: `c = \\text{cost of chair}, t = \\text{cost of table}`},
+                        {text: `From the problem, we can set up two linear equations:`, formula: `(1) ${c1}c + ${t1}t = ${cost1} \\\\ (2) ${c2}c + ${t2}t = ${cost2}`},
+                        {text: `Solve this system of equations. Multiply (1) by ${c2} and (2) by ${c1}.`, formula: `(1) ${c1*c2}c + ${t1*c2}t = ${cost1*c2} \\\\ (2) ${c1*c2}c + ${t2*c1}t = ${cost2*c1}`},
+                        {text: `Subtract the new equations to solve for $t$.`, formula: `(${t1*c2 - t2*c1})t = ${cost1*c2 - cost2*c1} \\implies t = ${t_cost}`},
+                        {text: `Substitute $t = ${t_cost}$ back into equation (1).`, formula: `${c1}c + ${t1}(${t_cost}) = ${cost1} \\implies ${c1}c = ${cost1 - t1*t_cost} \\implies c = ${c_cost}`},
+                        {text: `Now, find the cost of ${c3} chairs and ${t3} tables.`, formula: `Cost = ${c3}c + ${t3}t = ${c3}(${c_cost}) + ${t3}(${t_cost}) = ${ans_cost}`}
+                    ]
+                };
+             },
+             makeQuadraticEq(r, l) {
+                let r1 = Utils.randInt(r, -4*l, 4*l); // Changed from const
+                let r2 = Utils.randInt(r, -4*l, 4*l); 
+                if(l>2 && r1===r2) r2++;
+                if (r1 === 0) r1 = 1; // Avoid r1=0
+                if (r2 === 0) r2 = -1; // Avoid r2=0
+                const b = -(r1 + r2);
+                const c = r1 * r2;
+                const eq = `x^2 ${b===0?'':(b>0?'+':'-')+(Math.abs(b)===1?'':Math.abs(b))+'x'} ${c===0?'':(c>0?'+':'-')+Math.abs(c)} = 0`.replace(/\+ -/g,'- ').replace(/1x/g, 'x');
+                const ans = r1 === r2 ? `x=${r1}` : `x=${r1}, x=${r2}`;
+                return { 
+                    text: [Utils.t('Find the roots of the equation: '), Utils.m(eq)], 
+                    answer: ans, 
+                    steps: [
+                        {text:'Factor the quadratic expression by finding two numbers that sum to the coefficient of x and multiply to the constant term.', formula: `p+q=${b}, p \\times q=${c} \\implies p=${r1}, q=${r2}`},
+                        {text:'Write the expression in factored form.', formula: `(x - (${r1}))(x - (${r2})) = 0`},
+                        {text:'Set each factor to zero to find the roots.', formula: `x - ${r1} = 0 \\text{ or } x - ${r2} = 0`},
+                        {text:'The solutions are:', formula: ans}
+                    ] 
+                };
+             },
+             makeLinearIneq(r, l) {
+                // Based on Ch 13, Solved Example 3
+                const a = Utils.randInt(r, 2, 5);
+                const b = Utils.randInt(r, 1, 5);
+                const c = Utils.randInt(r, 3, 7);
+                const l_bound = -a * c - b;
+                const r_bound = a * c - b;
+                const expr = `${l_bound} \\le ${a}x + ${b} < ${r_bound}`;
+                const ans = `${-c} \\le x < ${c-1}`; // Assuming c-1 is the integer part
+                const ans_l = (l_bound - b) / a;
+                const ans_r = (r_bound - b) / a;
+
+                return {
+                    text: [Utils.t(`Solve the inequality $${expr}$, where $x$ is a real number.`)],
+                    answer: `${ans_l} \\le x < ${ans_r}`,
+                    steps: [
+                        {text: `The given inequality can be split into two separate inequalities.`, formula: `(1) ${l_bound} \\le ${a}x + ${b} \\text{ and } (2) ${a}x + ${b} < ${r_bound}`},
+                        {text: `Solve the first inequality for x.`, formula: `${l_bound} - ${b} \\le ${a}x \\implies ${l_bound-b} \\le ${a}x \\implies ${ans_l} \\le x`},
+                        {text: `Solve the second inequality for x.`, formula: `${a}x < ${r_bound} - ${b} \\implies ${a}x < ${r_bound-b} \\implies x < ${ans_r}`},
+                        {text: `Combine the two results to get the final solution set.`, formula: `${ans_l} \\le x < ${ans_r}`}
+                    ]
+                };
+             },
+             makeMatrices(r, l) {
+                // Based on Ch 14, Solved Example 2
+                const p = [Utils.randInt(r,-5,5), Utils.randInt(r,-5,5), Utils.randInt(r,-5,5), Utils.randInt(r,-5,5)];
+                const q = [Utils.randInt(r,-5,5), Utils.randInt(r,-5,5), Utils.randInt(r,-5,5), Utils.randInt(r,-5,5)];
+                const c1 = Utils.randInt(r, 2, 5);
+                const c2 = Utils.randInt(r, 2, 5);
+                const ans = [c1*p[0] - c2*q[0], c1*p[1] - c2*q[1], c1*p[2] - c2*q[2], c1*p[3] - c2*q[3]];
+
+                return {
+                    text: [Utils.t(`If $P = \\begin{bmatrix} ${p[0]} & ${p[1]} \\\\ ${p[2]} & ${p[3]} \\end{bmatrix}$ and $Q = \\begin{bmatrix} ${q[0]} & ${q[1]} \\\\ ${q[2]} & ${q[3]} \\end{bmatrix}$, find the value of ${c1}P - ${c2}Q.`)],
+                    answer: `\\begin{bmatrix} ${ans[0]} & ${ans[1]} \\\\ ${ans[2]} & ${ans[3]} \\end{bmatrix}`,
+                    steps: [
+                        {text: `First, perform the scalar multiplication for ${c1}P.`, formula: `${c1}P = ${c1} \\times \\begin{bmatrix} ${p[0]} & ${p[1]} \\\\ ${p[2]} & ${p[3]} \\end{bmatrix} = \\begin{bmatrix} ${c1*p[0]} & ${c1*p[1]} \\\\ ${c1*p[2]} & ${c1*p[3]} \\end{bmatrix}`},
+                        {text: `Next, perform the scalar multiplication for ${c2}Q.`, formula: `${c2}Q = ${c2} \\times \\begin{bmatrix} ${q[0]} & ${q[1]} \\\\ ${q[2]} & ${q[3]} \\end{bmatrix} = \\begin{bmatrix} ${c2*q[0]} & ${c2*q[1]} \\\\ ${c2*q[2]} & ${c2*q[3]} \\end{bmatrix}`},
+                        {text: `Finally, subtract the resulting matrices.`, formula: `\\begin{bmatrix} ${c1*p[0]} & ${c1*p[1]} \\\\ ${c1*p[2]} & ${c1*p[3]} \\end{bmatrix} - \\begin{bmatrix} ${c2*q[0]} & ${c2*q[1]} \\\\ ${c2*q[2]} & ${c2*q[3]} \\end{bmatrix}`},
+                        {text: `The result is:`, formula: `\\begin{bmatrix} ${ans[0]} & ${ans[1]} \\\\ ${ans[2]} & ${ans[3]} \\end{bmatrix}`}
+                    ]
+                };
+             },
+            // Unit 3: Commercial Mathematics
+            makeRatioProp(r, l) {
+                // Based on Ch 15, Solved Example 2
+                const r1 = Utils.randInt(r, 2, 5);
+                const r2 = Utils.randInt(r, 1, r1-1);
+                const [n, d] = Utils.simplifyFraction(Math.pow(r1, 3) - Math.pow(r2, 3), Math.pow(r1, 3) + Math.pow(r2, 3));
+                return {
+                    text: [Utils.t(`If $x:y = ${r1}:${r2}$, find the ratio $x^3 - y^3 : x^3 + y^3$.`)], 
+                    answer:`${n}:${d}`, 
+                    steps: [
+                        {text: `We are given $\\frac{x}{y} = \\frac{${r1}}{${r2}}$. Let $x=${r1}k$ and $y=${r2}k$.`, formula:`x = ${r1}k, y = ${r2}k`}, 
+                        {text:`Substitute these values into the expression $\\frac{x^3 - y^3}{x^3 + y^3}$.`, formula:`\\frac{(${r1}k)^3 - (${r2}k)^3}{(${r1}k)^3 + (${r2}k)^3}`},
+                        {text:`Simplify the expression.`, formula:`\\frac{${r1*r1*r1}k^3 - ${r2*r2*r2}k^3}{${r1*r1*r1}k^3 + ${r2*r2*r2}k^3} = \\frac{k^3(${r1*r1*r1} - ${r2*r2*r2})}{k^3(${r1*r1*r1} + ${r2*r2*r2})}`},
+                        {text:`Cancel $k^3$ and calculate the final ratio.`, formula:`\\frac{${r1*r1*r1 - r2*r2*r2}}{${r1*r1*r1 + r2*r2*r2}} = \\frac{${n}}{${d}}`}
+                    ]
+                };
+            },
+             makePercentage(r, l) {
+                // Based on Ch 16, Solved Example 2
+                const fail_pct = Utils.randInt(r, 20, 30);
+                const fail_marks = Utils.randInt(r, 5, 20);
+                const pass_pct = Utils.randInt(r, fail_pct + 5, 40);
+                const pass_marks = Utils.randInt(r, 10, 30);
+                
+                const max_marks = (fail_marks + pass_marks) * 100 / (pass_pct - fail_pct);
+                const pass_mark_val = (fail_pct / 100) * max_marks + fail_marks;
+                const pass_mark_pct = (pass_mark_val / max_marks) * 100;
+                
+                return {
+                    text: [Utils.t(`In an examination, a student who gets ${fail_pct}% of the maximum marks fails by ${fail_marks} marks. Another student who scores ${pass_pct}% of the maximum marks gets ${pass_marks} marks more than the pass marks. What is the necessary percentage required for passing?`)], 
+                    answer: `${Utils.round(pass_mark_pct, 2)}%`, 
+                    steps: [
+                        {text: `Let $M$ be the maximum marks and $P$ be the pass marks.`, formula: `P = ${fail_pct}\\% \\text{ of } M + ${fail_marks} \\\\ P = ${pass_pct}\\% \\text{ of } M - ${pass_marks}`},
+                        {text: `Set the two expressions for $P$ equal to each other.`, formula: `0.${fail_pct}M + ${fail_marks} = 0.${pass_pct}M - ${pass_marks}`},
+                        {text: `Solve for $M$.`, formula: `(0.${pass_pct} - 0.${fail_pct})M = ${fail_marks + pass_marks} \\implies 0.${pass_pct-fail_pct}M = ${fail_marks+pass_marks}`},
+                        {text: `Maximum Marks $M$ =`, formula: `M = \\frac{${fail_marks+pass_marks}}{0.${pass_pct-fail_pct}} = ${max_marks}`},
+                        {text: `Now find the pass marks $P$.`, formula: `P = 0.${fail_pct}(${max_marks}) + ${fail_marks} = ${pass_mark_val}`},
+                        {text: `Finally, convert the pass marks to a percentage.`, formula: `\\text{Pass \\%} = \\frac{${pass_mark_val}}{${max_marks}} \\times 100 = ${Utils.round(pass_mark_pct, 2)}\\%`}
+                    ]
+                };
+             },
+             makeAverage(r, l) {
+                // Based on Ch 17, Solved Example 3
+                const num_students = Utils.randInt(r, 40, 60);
+                const avg_all = Utils.randInt(r, 40, 50);
+                const avg_boys = Utils.randInt(r, 30, avg_all - 1);
+                const avg_girls = Utils.randInt(r, avg_all + 1, 60);
+                
+                const ratio_b = avg_all - avg_girls;
+                const ratio_g = avg_boys - avg_all;
+                const [n, d] = Utils.simplifyFraction(Math.abs(ratio_b), Math.abs(ratio_g));
+
+                return {
+                    text: [Utils.t(`The average marks of ${num_students} students in a class is ${avg_all}. The average marks of the boys is ${avg_boys} and the average marks of the girls is ${avg_girls}. What is the ratio of boys to girls?`)],
+                    answer: `${n}:${d}`,
+                    steps: [
+                        {text: `Let $B$ be the number of boys and $G$ be the number of girls.`, formula: `B+G = ${num_students}`},
+                        {text: `Total marks for all students = ${num_students} \\times ${avg_all} = ${num_students * avg_all}.`, formula: `Total_{All} = ${num_students * avg_all}`},
+                        {text: `Total marks can also be expressed as the sum of boys' and girls' marks.`, formula: `Total = ${avg_boys}B + ${avg_girls}G`},
+                        {text: `Set up the equations:`, formula: `(1) B+G = ${num_students} \\implies G = ${num_students} - B \\\\ (2) ${avg_boys}B + ${avg_girls}G = ${num_students * avg_all}`},
+                        {text: `Substitute (1) into (2).`, formula: `${avg_boys}B + ${avg_girls}(${num_students} - B) = ${num_students * avg_all}`},
+                        {text: `Solve for $B$.`, formula: `${avg_boys}B + ${avg_girls*num_students} - ${avg_girls}B = ${num_students * avg_all} \\implies ${avg_boys-avg_girls}B = ${num_students*avg_all - avg_girls*num_students}`},
+                        {text: `B = $\\frac{${num_students*(avg_all - avg_girls)}}{${avg_boys - avg_girls}} = ${num_students*(avg_all - avg_girls) / (avg_boys - avg_girls)}$.`, formula: `G = ${num_students} - ${num_students*(avg_all - avg_girls) / (avg_boys - avg_girls)}`},
+                        {text: `The ratio $B:G$ is $${num_students*(avg_all - avg_girls) / (avg_boys - avg_girls)} : ${num_students - (num_students*(avg_all - avg_girls) / (avg_boys - avg_girls))}$, which simplifies to $${n}:${d}$.`, formula: `\\text{Ratio} = ${n}:${d}`}
+                    ]
+                };
+             },
+             makeSimpleInterest(r, l) {
+                // Based on Ch 18, Q Bank 4
+                const p = Utils.choice(r, [1000, 1500, 2000, 2500]);
+                const t = Utils.randInt(r, 2, 5);
+                const r1 = Utils.randInt(r, 5, 10);
+                let r2 = Utils.randInt(r, 5, 10);
+                while (r1 === r2) r2 = Utils.randInt(r, 5, 10);
+                const si1 = (p*r1*t)/100;
+                const si2 = (p*r2*t)/100;
+                const diff = Utils.round(Math.abs(si1 - si2));
+                const r_diff = Utils.round(Math.abs(r1 - r2));
+
+                return {
+                    text: [Utils.t(`The difference between the simple interest received from two different sources on Rs ${p} for ${t} years is Rs ${diff}. Find the difference between their rates of interest.`)],
+                    answer: `${r_diff}%`,
+                    steps: [
+                        {text: `Let the two rates of interest be $R_1$ and $R_2$.`, formula: `S.I. = \\frac{P \\times R \\times T}{100}`},
+                        {text: `The difference in S.I. is given by:`, formula: `\\frac{P \\times R_1 \\times T}{100} - \\frac{P \\times R_2 \\times T}{100} = ${diff}`},
+                        {text: `Factor out the common terms $\\frac{P \\times T}{100}$.`, formula: `\\frac{${p} \\times ${t}}{100} (R_1 - R_2) = ${diff}`},
+                        {text: `Simplify the equation.`, formula: `${(p*t)/100} (R_1 - R_2) = ${diff}`},
+                        {text: `Solve for the difference in rates $(R_1 - R_2)$.`, formula: `R_1 - R_2 = \\frac{${diff}}{${(p*t)/100}} = ${r_diff}\\%`}
+                    ]
+                };
+             },
+             makeCompoundInterest(r, l) {
+                // Based on Ch 19, Solved Example 2
+                const p = Utils.choice(r, [1000, 3000, 8000, 10000]);
+                const rate = Utils.choice(r, [5, 10]);
+                const n = Utils.choice(r, [2, 3]);
+                const amt = p * Math.pow(1 + (rate/100), n);
+                if (!Number.isInteger(amt)) return problemGenerators.makeCompoundInterest(r, l);
+
+                return {
+                    text: [Utils.t(`At what rate per cent per annum will Rs ${p} amount to Rs ${amt} in ${n} years, if the interest is compounded annually?`)],
+                    answer: `${rate}%`,
+                    steps: [
+                        {text: `We use the compound interest formula $A = P(1 + \\frac{R}{100})^n$.`, formula: `A = ${amt}, P = ${p}, n = ${n}`},
+                        {text: `Substitute the known values.`, formula: `${amt} = ${p} (1 + \\frac{R}{100})^{${n}}`},
+                        {text: `Isolate the rate term.`, formula: `(1 + \\frac{R}{100})^{${n}} = \\frac{${amt}}{${p}} = ${amt/p}`},
+                        {text: `Take the ${n}th root of both sides.`, formula: `1 + \\frac{R}{100} = \\sqrt[${n}]{${amt/p}} = ${Math.pow(amt/p, 1/n)}`},
+                        {text: `Solve for $R$.`, formula: `\\frac{R}{100} = ${Math.pow(amt/p, 1/n)} - 1 = ${Math.pow(amt/p, 1/n) - 1}`},
+                        {text: `R = ${ (Math.pow(amt/p, 1/n) - 1) * 100 }\\%`, formula: `R = ${rate}\\%`}
+                    ]
+                };
+             },
+             makeTimeWork(r, l) {
+                // Based on Ch 20, Solved Example 1
+                const d1 = 72; // A+B
+                const d2 = 120; // B+C
+                const d3 = 90; // C+A
+                const lcm = 360;
+                const ab_work = lcm/d1; // 5
+                const bc_work = lcm/d2; // 3
+                const ca_work = lcm/d3; // 4
+                const total_work = (ab_work + bc_work + ca_work) / 2; // (5+3+4)/2 = 6
+                const a_work = total_work - bc_work; // 6 - 3 = 3
+                const a_days = lcm / a_work; // 360 / 3 = 120
+
+                return {
+                    text: [Utils.t(`A and B can do a piece of work in ${d1} days; B and C can do it in ${d2} days; A and C can do it in ${d3} days. In what time can A alone do it?`)],
+                    answer: `${a_days} days`,
+                    steps: [
+                        {text: `Let the total work be the LCM of ${d1}, ${d2}, and ${d3}, which is ${lcm} units.`, formula: `Total Work = ${lcm} \\text{ units}`},
+                        {text: `Calculate the combined work rate for each pair per day.`, formula: `(A+B) = ${lcm}/${d1} = ${ab_work} \\text{ units/day} \\\\ (B+C) = ${lcm}/${d2} = ${bc_work} \\text{ units/day} \\\\ (C+A) = ${lcm}/${d3} = ${ca_work} \\text{ units/day}`},
+                        {text: `Add all three equations together.`, formula: `2(A+B+C) = ${ab_work} + ${bc_work} + ${ca_work} = ${ab_work+bc_work+ca_work}`},
+                        {text: `Solve for the combined rate of A, B, and C.`, formula: `A+B+C = \\frac{${ab_work+bc_work+ca_work}}{2} = ${total_work} \\text{ units/day}`},
+                        {text: `To find A's rate, subtract (B+C)'s rate from (A+B+C)'s rate.`, formula: `A = (A+B+C) - (B+C) = ${total_work} - ${bc_work} = ${a_work} \\text{ units/day}`},
+                        {text: `Finally, divide the total work by A's rate to find the time.`, formula: `Time_A = \\frac{Total Work}{A's Rate} = \\frac{${lcm}}{${a_work}} = ${a_days} \\text{ days}`}
+                    ]
+                };
+             },
+             makeDistanceTimeSpeed(r, l) {
+                // Based on Ch 21, Solved Example 2
+                const dist = 30;
+                const t_more = 2;
+                const t_less = 1;
+                const abhay_speed = 5;
+                const sameer_speed = 6;
+
+                return {
+                    text: [Utils.t(`In covering a distance of ${dist} km, Abhay takes ${t_more} hours more than Sameer. If Abhay doubles his speed, then he would take ${t_less} hour less than Sameer. What is Abhay’s speed?`)],
+                    answer: `${abhay_speed} km/hr`,
+                    steps: [
+                        {text: `Let Abhay's speed be $v_A$ and Sameer's speed be $v_S$. Let the distance $d = ${dist}$ km.`, formula: `d = ${dist}`},
+                        {text: `Set up the equations from the problem statement.`, formula: `(1) \\frac{d}{v_A} - \\frac{d}{v_S} = ${t_more} \\\\ (2) \\frac{d}{v_S} - \\frac{d}{2v_A} = ${t_less}`},
+                        {text: `We have two equations and two variables. Add equation (1) and (2) to eliminate $v_S$.`, formula: `(\\frac{d}{v_A} - \\frac{d}{v_S}) + (\\frac{d}{v_S} - \\frac{d}{2v_A}) = ${t_more} + ${t_less}`},
+                        {text: `Simplify the resulting equation.`, formula: `\\frac{d}{v_A} - \\frac{d}{2v_A} = ${t_more + t_less}`},
+                        {text: `Combine the terms on the left side.`, formula: `\\frac{2d - d}{2v_A} = ${t_more + t_less} \\implies \\frac{d}{2v_A} = ${t_more + t_less}`},
+                        {text: `Solve for $v_A$.`, formula: `v_A = \\frac{d}{2(${t_more + t_less})} = \\frac{${dist}}{2(${t_more + t_less})} = ${abhay_speed} \\text{ km/hr}`}
+                    ]
+                };
+             },
+             // Unit 4: Geometry
+             makeTriangles(r, l) {
+                // Based on Ch 22, Solved Example 3
+                const ao = Utils.randInt(r, 8, 12);
+                const bo = Utils.randInt(r, 5, 7);
+                const pb = Utils.randInt(r, 6, 10);
+                const aq = (ao * pb) / bo;
+
+                return {
+                    text: [Utils.t(`In the given figure, QA and PB are perpendiculars to AB. If AO = ${ao} cm, BO = ${bo} cm and PB = ${pb} cm, find AQ. (Figure resembles two triangles sharing a vertex O, with QA and PB as parallel vertical lines).`)],
+                    answer: `${aq} cm`,
+                    steps: [
+                        {text: `In $\\Delta AOQ$ and $\\Delta BOP$, we have:`, formula: `\\angle OAQ = \\angle OBP \\text{ (Both 90°)}`},
+                        {text: ``, formula: `\\angle AOQ = \\angle BOP \\text{ (Vertically opposite angles)}`},
+                        {text: `Therefore, by AA-similarity, $\\Delta AOQ \\sim \\Delta BOP$.`, formula: `\\Delta AOQ \\sim \\Delta BOP`},
+                        {text: `The ratio of corresponding sides in similar triangles is equal.`, formula: `\\frac{AO}{BO} = \\frac{OQ}{OP} = \\frac{AQ}{BP}`},
+                        {text: `Substitute the given values to find AQ.`, formula: `\\frac{${ao}}{${bo}} = \\frac{AQ}{${pb}}`},
+                        {text: `Solve for AQ.`, formula: `AQ = \\frac{${ao} \\times ${pb}}{${bo}} = ${aq} \\text{ cm}`}
+                    ]
+                };
+             },
+             // Unit 5: Mensuration
+             makeAreaPerimeter(r, l) {
+                // Based on Ch 25, Q Bank 1
+                const sides = [[5, 12, 13], [10, 24, 26], [8, 15, 17]];
+                const triple = Utils.choice(r, sides);
+                const b = triple[0], h = triple[1], hyp = triple[2];
+                
+                const tri_area = 0.5 * b * h;
+                const rect_w = Utils.choice(r, [3, 5, 6, 10]);
+                const rect_l = tri_area / rect_w;
+                if (!Number.isInteger(rect_l)) return problemGenerators.makeAreaPerimeter(r,l);
+
+                const rect_perim = 2 * (rect_l + rect_w);
+                return {
+                    text: [Utils.t(`The sides of a triangle are ${b}, ${h}, and ${hyp} units. A rectangle of width ${rect_w} units is constructed with an area equal to the area of the triangle. Find the perimeter of the rectangle.`)],
+                    answer: `${rect_perim} units`,
+                    steps: [
+                        {text: `First, check if the triangle is a right-angled triangle.`, formula: `${b}^2 + ${h}^2 = ${b*b} + ${h*h} = ${b*b+h*h} = ${hyp}^2`},
+                        {text: `Since the Pythagorean theorem holds, it is a right triangle. Its area is:`, formula: `Area = \\frac{1}{2} \\times \\text{base} \\times \\text{height} = \\frac{1}{2} \\times ${b} \\times ${h} = ${tri_area} \\text{ sq. units}`},
+                        {text: `The area of the rectangle is equal to the area of the triangle.`, formula: `Area_{rect} = \\text{length} \\times \\text{width} = ${tri_area}`},
+                        {text: `Given the width is ${rect_w}, we can find the length.`, formula: `\\text{length} \\times ${rect_w} = ${tri_area} \\implies \\text{length} = \\frac{${tri_area}}{${rect_w}} = ${rect_l} \\text{ units}`},
+                        {text: `The perimeter of the rectangle is $2(l+w)$.`, formula: `Perimeter = 2(${rect_l} + ${rect_w}) = 2(${rect_l+rect_w}) = ${rect_perim} \\text{ units}`}
+                    ]
+                };
+             },
+             makeRhombusTrap(r, l) {
+                // Based on Ch 26, Solved Example 3
+                const p = 40;
+                const s = p / 4; // 10
+                const d1 = Utils.choice(r, [12, 16]);
+                const d2 = d1 === 12 ? 16 : 12;
+                return {
+                    text: [Utils.t(`The perimeter of a rhombus is ${p} cm. If the length of one of its diagonals is ${d1} cm, what is the length of the other diagonal?`)],
+                    answer: `${d2} cm`,
+                    steps: [
+                        {text: `The perimeter of a rhombus is $4 \\times \\text{side}$.`, formula: `\\text{Side} = \\frac{${p}}{4} = ${s} \\text{ cm}`},
+                        {text: `The diagonals of a rhombus bisect each other at right angles. Let the diagonals be $d_1$ and $d_2$.`, formula: `d_1 = ${d1} \\text{ cm}`},
+                        {text: `We can form a right-angled triangle with sides $\\frac{d_1}{2}$, $\\frac{d_2}{2}$, and the side of the rhombus (which is the hypotenuse).`, formula: `(\\frac{d_1}{2})^2 + (\\frac{d_2}{2})^2 = (\\text{Side})^2`},
+                        {text: `Substitute the known values.`, formula: `(\\frac{${d1}}{2})^2 + (\\frac{d_2}{2})^2 = ${s}^2 \\implies ${d1/2}^2 + (\\frac{d_2}{2})^2 = ${s*s}`},
+                        {text: `${(d1/2)*(d1/2)} + \\frac{d_2^2}{4} = ${s*s} \\implies \\frac{d_2^2}{4} = ${s*s - (d1/2)*(d1/2)} = ${s*s - (d1*d1)/4}`},
+                        {text: `Solve for $d_2$.`, formula: `d_2^2 = ${4 * (s*s - (d1*d1)/4)} \\implies d_2 = \\sqrt{${d2*d2}} = ${d2} \\text{ cm}`},
+                    ]
+                };
+             },
+             makeVolSurface(r, l) {
+                // Based on Ch 27, Solved Example 8
+                const l_pencil = 21;
+                const r_pencil = 0.4;
+                const r_lead = 0.1;
+                const wood_vol = (Math.PI * (r_pencil*r_pencil - r_lead*r_lead) * l_pencil);
+
+                return {
+                    text: [Utils.t(`A lead pencil is in the shape of a cylinder. The pencil is ${l_pencil} cm long with radius ${r_pencil} cm and its lead is of radius ${r_lead} cm. What is the volume of wood in the pencil? (Use $\\pi = \\frac{22}{7}$)`)],
+                    answer: `${Utils.round(wood_vol, 2)} cm^3`,
+                    steps: [
+                        {text: `The volume of the wood is the volume of the entire pencil minus the volume of the inner lead cylinder.`, formula: `V_{\\text{wood}} = V_{\\text{pencil}} - V_{\\text{lead}}`},
+                        {text: `Let $R$ be the pencil radius and $r$ be the lead radius. $V = \\pi R^2 h - \\pi r^2 h$.`, formula: `V = \\pi h (R^2 - r^2)`},
+                        {text: `Substitute the given values.`, formula: `V = \\frac{22}{7} \\times ${l_pencil} \\times (${r_pencil}^2 - ${r_lead}^2)`},
+                        {text: `Calculate the value.`, formula: `V = 22 \\times 3 \\times (${r_pencil*r_pencil} - ${r_lead*r_lead}) = 66 \\times ${r_pencil*r_pencil - r_lead*r_lead}`},
+                        {text: `Final volume:`, formula: `V = ${wood_vol} \\text{ cm}^3`}
+                    ]
+                };
+             },
+             // Unit 6: Statistics
+             makeDataHandling(r, l) {
+                // Based on Ch 28, Q Bank 7
+                const median = 63;
+                const x_val = 62;
+                return {
+                    text: [Utils.t(`The observations 29, 32, 48, 50, x, x + 2, 72, 78, 84, 95 are arranged in ascending order. What is the value of x if the median of the data is ${median}?`)],
+                    answer: `x = ${x_val}`,
+                    steps: [
+                        {text: `There are $n=10$ observations (an even number).`, formula: `n = 10`},
+                        {text: `The median is the average of the $\\frac{n}{2}^{th}$ and $(\\frac{n}{2} + 1)^{th}$ terms.`, formula: `\\text{Median} = \\frac{5^{th} \\text{ term} + 6^{th} \\text{ term}}{2}`},
+                        {text: `Substitute the 5th and 6th terms from the data.`, formula: `\\text{Median} = \\frac{x + (x+2)}{2} = \\frac{2x+2}{2} = x+1`},
+                        {text: `We are given that the median is ${median}.`, formula: `x+1 = ${median}`},
+                        {text: `Solve for x.`, formula: `x = ${median} - 1 = ${x_val}`}
+                    ]
+                };
+             },
+             makeProbability(r, l) {
+                // Based on Ch 29, Solved Example 3
+                return {
+                    text: [Utils.t(`When two coins are tossed together, what is the probability of getting at least one tail?`)],
+                    answer: `\\frac{3}{4}`,
+                    steps: [
+                        {text: `When two coins are tossed, the sample space $S$ of all possible outcomes is:`, formula: `S = \\{HH, HT, TH, TT\\}`},
+                        {text: `The total number of possible outcomes is $n(S) = 4$.`, formula: `n(S) = 4`},
+                        {text: `The event $E$ of "getting at least one tail" includes the following outcomes:`, formula: `E = \\{HT, TH, TT\\}`},
+                        {text: `The number of favorable outcomes is $n(E) = 3$.`, formula: `n(E) = 3`},
+                        {text: `The probability is $\\frac{\\text{Favorable Outcomes}}{\\text{Total Outcomes}}$.`, formula: `P(E) = \\frac{n(E)}{n(S)} = \\frac{3}{4}`}
+                    ]
+                };
+             },
+             // Unit 7: Sets
+             makeSets(r, l) {
+                // Based on Ch 30, Solved Example 8
+                const total = Utils.randInt(r, 30, 50);
+                const nA = Utils.randInt(r, 15, total-10);
+                const nB = Utils.randInt(r, 15, total-10);
+                const n_neither = Utils.randInt(r, 5, 10);
+                
+                const n_A_or_B = total - n_neither;
+                const n_A_and_B = (nA + nB) - n_A_or_B;
+
+                if (n_A_and_B <= 0) return problemGenerators.makeSets(r, l);
+                
+                return {
+                    text: [Utils.t(`In a group of ${total} people, ${nA} are wearing hats and ${nB} are wearing sweaters. If ${n_neither} people are wearing neither a hat nor a sweater, then how many people are wearing both a hat and a sweater?`)],
+                    answer: String(n_A_and_B),
+                    steps: [
+                        {text: `Let $n(U) = ${total}$ be the total people. Let $H$ be the set of people wearing hats and $S$ be the set of people wearing sweaters.`, formula: `n(U) = ${total}, n(H) = ${nA}, n(S) = ${nB}`},
+                        {text: `${n_neither} people wear neither, so the number of people wearing at least one item is $n(H \\cup S)$.`, formula: `n(H \\cup S) = n(U) - n(H' \\cap S') = ${total} - ${n_neither} = ${n_A_or_B}`},
+                        {text: `Use the principle of inclusion-exclusion:`, formula: `n(H \\cup S) = n(H) + n(S) - n(H \\cap S)`},
+                        {text: `We want to find $n(H \\cap S)$, which is the number of people wearing both.`, formula: `${n_A_or_B} = ${nA} + ${nB} - n(H \\cap S)`},
+                        {text: `Solve for $n(H \\cap S)$.`, formula: `n(H \\cap S) = (${nA} + ${nB}) - ${n_A_or_B} = ${nA+nB} - ${n_A_or_B} = ${n_A_and_B}`}
+                    ]
+                };
+             },
+             // Unit 8: Co-ordinate Geometry
+             makeCoordGeo(r, l) {
+                // Based on Ch 31, Solved Example 5
+                const p1_x = Utils.randInt(r, 5, 9);
+                const p1_y = Utils.randInt(r, 4, 8);
+                const p2_x = Utils.randInt(r, -5, -1);
+                const p2_y = Utils.randInt(r, 2, 6);
+                
+                const val1 = p1_x*p1_x + p1_y*p1_y;
+                const val2 = p2_x*p2_x + p2_y*p2_y;
+                const x_ans = (val1 - val2) / (2 * (p1_x - p2_x));
+
+                return {
+                    text: [Utils.t(`Find a point on the x-axis which is equidistant from the points (${p1_x}, ${p1_y}) and (${p2_x}, ${p2_y}).`)],
+                    answer: `(${Utils.round(x_ans, 2)}, 0)`,
+                    steps: [
+                        {text: `Let the point on the x-axis be $P(x, 0)$. Let $A = (${p1_x}, ${p1_y})$ and $B = (${p2_x}, ${p2_y})$.`, formula: `\\text{We are given } PA = PB \\text{, so } PA^2 = PB^2.`},
+                        {text: `Using the distance formula $d^2 = (x_2-x_1)^2 + (y_2-y_1)^2$.`, formula: `(x - ${p1_x})^2 + (0 - ${p1_y})^2 = (x - (${p2_x}))^2 + (0 - ${p2_y})^2`},
+                        {text: `Expand the squares.`, formula: `x^2 - ${2*p1_x}x + ${p1_x*p1_x} + ${p1_y*p1_y} = x^2 - ${2*p2_x}x + ${p2_x*p2_x} + ${p2_y*p2_y}`},
+                        {text: `The $x^2$ terms cancel. Group the $x$ terms and constant terms.`, formula: `-${2*p1_x}x + ${2*p2_x}x = ${val2} - ${val1}`},
+                        {text: `${2*(p2_x - p1_x)}x = ${val2 - val1}`},
+                        {text: `Solve for x.`, formula: `x = \\frac{${val2 - val1}}{${2*(p2_x - p1_x)}} = ${x_ans}`},
+                        {text: `The point is (${Utils.round(x_ans, 2)}, 0).`, formula: ` `}
+                    ]
+                }
+             },
+             // Unit 9: Trigonometry
+             makeTrigRatios(r, l) {
+                // Based on Ch 32, Solved Example 1
+                const sides = [[5, 12, 13], [3, 4, 5], [8, 15, 17], [7, 24, 25]];
+                const triple = Utils.choice(r, sides);
+                const b = triple[Utils.randInt(r, 0, 1)];
+                const h = triple[2];
+                const p = Math.sqrt(h*h - b*b);
+                const c1 = Utils.randInt(r, 2, 5);
+                const c2 = Utils.randInt(r, 2, 5);
+                const sin_val = Utils.fracToStr(p,h);
+                const tan_val = Utils.fracToStr(p,b);
+                const [ans_n, ans_d] = Utils.simplifyFraction(c1*p*b - c2*p*h, h*b);
+
+                return {
+                    text: [Utils.t(`If $\\cos\\theta = \\frac{${b}}{${h}}$ and $\\theta$ is acute, find the value of $${c1}\\sin\\theta - ${c2}\\tan\\theta$.`)],
+                    answer: `\\frac{${ans_n}}{${ans_d}}`,
+                    steps: [
+                        {text: `Given $\\cos\\theta = \\frac{${b}}{${h}} = \\frac{\\text{Base}}{\\text{Hypotenuse}}$.`, formula: `B=${b}, H=${h}`},
+                        {text: `Using Pythagoras' theorem, find the Perpendicular $P$.`, formula: `P = \\sqrt{H^2 - B^2} = \\sqrt{${h}^2 - ${b}^2} = \\sqrt{${h*h - b*b}} = ${p}`},
+                        {text: `Now, find the values of $\\sin\\theta$ and $\\tan\\theta$.`, formula: `\\sin\\theta = \\frac{P}{H} = ${sin_val} \\text{ and } \\tan\\theta = \\frac{P}{B} = ${tan_val}`},
+                        {text: `Substitute these values into the expression $${c1}\\sin\\theta - ${c2}\\tan\\theta$.`, formula: `${c1}(\\frac{${p}}{${h}}) - ${c2}(\\frac{${p}}{${b}})`},
+                        {text: `Simplify the expression.`, formula: `\\frac{${c1*p}}{${h}} - \\frac{${c2*p}}{${b}} = \\frac{${c1*p*b} - ${c2*p*h}}{${h*b}} = \\frac{${ans_n}}{${ans_d}}`}
+                    ]
+                }
+             },
+             makeTrigStdAngles(r, l) {
+                // Based on Ch 33, Solved Example 2
+                return {
+                    text: [Utils.t('Evaluate: '), Utils.m(`\\frac{4}{3}\\tan^2 30^{\\circ} + \\sin^2 60^{\\circ} - 3\\cos^2 60^{\\circ} + \\frac{3}{4}\\tan^2 60^{\\circ} - 2\\tan^2 45^{\\circ}`)],
+                    answer: `\\frac{25}{36}`,
+                    steps: [
+                        {text: `Substitute the known values of the standard angles:`, formula: `\\tan 30^{\\circ} = \\frac{1}{\\sqrt{3}}, \\sin 60^{\\circ} = \\frac{\\sqrt{3}}{2}, \\cos 60^{\\circ} = \\frac{1}{2}, \\tan 60^{\\circ} = \\sqrt{3}, \\tan 45^{\\circ} = 1`},
+                        {text: `Place these values into the expression.`, formula: `\\frac{4}{3}(\\frac{1}{\\sqrt{3}})^2 + (\\frac{\\sqrt{3}}{2})^2 - 3(\\frac{1}{2})^2 + \\frac{3}{4}(\\sqrt{3})^2 - 2(1)^2`},
+                        {text: `Simplify the squared terms.`, formula: `\\frac{4}{3}(\\frac{1}{3}) + \\frac{3}{4} - 3(\\frac{1}{4}) + \\frac{3}{4}(3) - 2`},
+                        {text: `Calculate the products.`, formula: `\\frac{4}{9} + \\frac{3}{4} - \\frac{3}{4} + \\frac{9}{4} - 2`},
+                        {text: `The terms $\\frac{3}{4}$ and $-\\frac{3}{4}$ cancel out.`, formula: `\\frac{4}{9} + \\frac{9}{4} - 2`},
+                        {text: `Find a common denominator (36) and solve.`, formula: `\\frac{16 + 81 - 72}{36} = \\frac{97 - 72}{36} = \\frac{25}{36}`}
+                    ]
+                };
+             },
+             makeTrigApps(r, l) {
+                // Based on Ch 34, Solved Example 7
+                const d = Utils.randInt(r, 50, 150);
+                const h = (d * Math.sqrt(3)) / 2;
+                const x = h / Math.sqrt(3);
+
+                return {
+                    text: [Utils.t(`The angular elevation of a tower from a point is $30^{\\circ}$. As we move ${d} m nearer to the base of the tower, the angle of elevation becomes $60^{\\circ}$. Find the height of the tower.`)],
+                    answer: `${Utils.round(h, 2)} m`,
+                    steps: [
+                        {text: `Let the height of the tower be $h$ and the distance from the second point to the base be $x$.`, formula: `\\text{Distance 1} = ${d}+x, \\text{Distance 2} = x`},
+                        {text: `Set up two equations using the tangent function.`, formula: `(1) \\tan 30^{\\circ} = \\frac{h}{x+${d}} \\implies \\frac{1}{\\sqrt{3}} = \\frac{h}{x+${d}}`},
+                        {text: ``, formula: `(2) \\tan 60^{\\circ} = \\frac{h}{x} \\implies \\sqrt{3} = \\frac{h}{x} \\implies h = x\\sqrt{3}`},
+                        {text: `Substitute $h$ from (2) into (1).`, formula: `\\frac{1}{\\sqrt{3}} = \\frac{x\\sqrt{3}}{x+${d}}`},
+                        {text: `Solve for $x$.`, formula: `x+${d} = x\\sqrt{3} \\times \\sqrt{3} \\implies x+${d} = 3x \\implies 2x = ${d} \\implies x = ${d/2}`},
+                        {text: `Now substitute $x$ back into equation (2) to find the height $h$.`, formula: `h = ${d/2} \\times \\sqrt{3} = \\frac{${d}\\sqrt{3}}{2} \\approx ${Utils.round(h, 2)} \\text{ m}`}
+                    ]
+                };
+             },
+             // Fallback generator for un-implemented topics
+             makeArithmetic(r, l) {
+                const termsCount = 2 + Math.floor(r() * l);
+                const maxVal = 10 * l * l;
+                let terms = Array.from({ length: termsCount }, () => Utils.randInt(r, 1, maxVal));
+                let ops = Array.from({ length: termsCount - 1 }, () => Utils.choice(r, (l < 3) ? ["+", "-"] : ["+", "-", "\\times", "\\div"]));
+                for(let i=0; i<ops.length; i++) { if(ops[i] === '\\div') { let d = terms[i+1]; if (d===0) d=1; terms[i] = d * Utils.randInt(r, 1, 5 * l); } }
+                let expr = terms.map((t, i) => i > 0 ? `${ops[i-1]} ${t}` : t).join(' ');
+                if (l >= 3 && termsCount > 2) { const pIdx = Utils.randInt(r, 0, termsCount - 2); expr = expr.replace(`${terms[pIdx]} ${ops[pIdx]} ${terms[pIdx+1]}`, `(${terms[pIdx]} ${ops[pIdx]} ${terms[pIdx+1]})`);}
+                
+                const result = Utils.round(Utils.safeEvaluate(expr), 4);
+                if (isNaN(result)) return problemGenerators.makeArithmetic(r, 1);
+
+                return { text: [Utils.t("Evaluate: "), Utils.m(expr)], answer: String(result), steps: [{text: 'Follow the order of operations (PEMDAS/BODMAS) to solve.', formula: `${expr.replace(/\\times/g, '*').replace(/\\div/g, '/')} = ${result}`}] };
+            },
+        };
+        
+        // This mapping connects topic keys from defaultConfig to generator functions
+        Object.assign(ProblemLibrary, {
+            topicsCatalog: {
+                t_numbers: { label: 'Numbers', cat: 'Number System', make: problemGenerators.makeNumbers },
+                t_fractions: { label: 'Fractions and Decimals', cat: 'Number System', make: problemGenerators.makeFractions },
+                t_hcf_lcm: { label: 'HCF and LCM', cat: 'Number System', make: problemGenerators.makeHcfLcm },
+                t_sq_roots: { label: 'Square & Cube Roots', cat: 'Number System', make: problemGenerators.makeSqRoots },
+                t_exponents: { label: 'Exponents', cat: 'Number System', make: problemGenerators.makeExponents },
+                t_surds: { label: 'Surds', cat: 'Number System', make: problemGenerators.makeSurds},
+                t_algebraic_exp: { label: 'Algebraic Expressions', cat: 'Algebra', make: problemGenerators.makeAlgebraicExp },
+                t_factorization: { label: 'Factorization', cat: 'Algebra', make: problemGenerators.makeFactorization },
+                t_poly_hcf_lcm: { label: 'HCF/LCM of Polynomials', cat: 'Algebra', make: problemGenerators.makePolyHcfLcm }, 
+                t_linear_eq: { label: 'Linear Equations (1 Var)', cat: 'Algebra', make: problemGenerators.makeLinearEq },
+                t_sim_linear_eq: { label: 'Simultaneous Linear Eq', cat: 'Algebra', make: problemGenerators.makeSimultaneousLinearEq }, 
+                t_quadratic_eq: { label: 'Quadratic Equations', cat: 'Algebra', make: problemGenerators.makeQuadraticEq },
+                t_linear_ineq: { label: 'Linear Inequalities', cat: 'Algebra', make: problemGenerators.makeLinearIneq }, 
+                t_matrices: { label: 'Matrices', cat: 'Algebra', make: problemGenerators.makeMatrices }, 
+                t_ratio_prop: { label: 'Ratio and Proportion', cat: 'Commercial Mathematics', make: problemGenerators.makeRatioProp },
+                t_percentage: { label: 'Percentage', cat: 'Commercial Mathematics', make: problemGenerators.makePercentage },
+                t_average: { label: 'Average', cat: 'Commercial Mathematics', make: problemGenerators.makeAverage }, 
+                t_simple_int: { label: 'Simple Interest', cat: 'Commercial Mathematics', make: problemGenerators.makeSimpleInterest }, 
+                t_compound_int: { label: 'Compound Interest', cat: 'Commercial Mathematics', make: problemGenerators.makeCompoundInterest },
+                t_time_work: { label: 'Time and Work', cat: 'Commercial Mathematics', make: problemGenerators.makeTimeWork }, 
+                t_dist_time_speed: { label: 'Distance, Time & Speed', cat: 'Commercial Mathematics', make: problemGenerators.makeDistanceTimeSpeed }, 
+                t_triangles: { label: 'Triangles', cat: 'Geometry', make: problemGenerators.makeTriangles },
+                t_polygons: { label: 'Polygons', cat: 'Geometry', make: (r,l) => problemGenerators.makeArithmetic(r,l) }, // Fallback for less common topic
+                t_circles: { label: 'Circles', cat: 'Geometry', make: (r,l) => problemGenerators.makeArithmetic(r,l) }, // Fallback for less common topic
+                t_area_perimeter: { label: 'Area and Perimeter', cat: 'Mensuration', make: problemGenerators.makeAreaPerimeter }, 
+                t_rhombus_trap: { label: 'Rhombus & Trapezium', cat: 'Mensuration', make: problemGenerators.makeRhombusTrap }, 
+                t_vol_surface: { label: 'Volume & Surface Area', cat: 'Mensuration', make: problemGenerators.makeVolSurface },
+                t_data_handling: { label: 'Data Handling', cat: 'Statistics', make: problemGenerators.makeDataHandling }, 
+                t_probability: { label: 'Probability', cat: 'Statistics', make: problemGenerators.makeProbability }, 
+                t_sets: { label: 'Sets', cat: 'Sets', make: problemGenerators.makeSets }, 
+                t_coord_geo: { label: 'Co-ordinate Geometry', cat: 'Co-ordinate Geometry', make: problemGenerators.makeCoordGeo }, 
+                t_trig_ratios: { label: 'Trigonometrical Ratios', cat: 'Trigonometry', make: problemGenerators.makeTrigRatios }, 
+                t_trig_std_angles: { label: 'Trig. Ratios of Angles', cat: 'Trigonometry', make: problemGenerators.makeTrigStdAngles }, 
+                t_trig_apps: { label: 'Applications of Trig.', cat: 'Trigonometry', make: problemGenerators.makeTrigApps },
+            },
+            generateProblems(config, rng) {
+                const activeTopics = Object.entries(config.topics).filter(([k, v]) => v.on && v.w > 0);
+                if (activeTopics.length === 0) activeTopics.push(['t_numbers', {on:true, w:1}]);
+
+                const totalWeight = activeTopics.reduce((sum, [, v]) => sum + v.w, 0);
+                
+                let problemBlueprint = [];
+                activeTopics.forEach(([key, val]) => {
+                    const exactCount = (val.w / totalWeight) * config.count;
+                    problemBlueprint.push({ key, count: Math.floor(exactCount), remainder: exactCount - Math.floor(exactCount) });
+                });
+                
+                let currentTotal = problemBlueprint.reduce((sum, item) => sum + item.count, 0);
+                let remainderToDistribute = config.count - currentTotal;
+
+                problemBlueprint.sort((a,b) => b.remainder - a.remainder);
+                for(let i = 0; i < remainderToDistribute; i++) {
+                    problemBlueprint[i % problemBlueprint.length].count++;
+                }
+                
+                let problemQueue = problemBlueprint.flatMap(item => Array(item.count).fill(item.key));
+                
+                const difficultyCurve = [0.25, 0.5, 0.25];
+                let difficultyQueue = [];
+                const baseLevel = config.difficulty;
+                const easyCount = Math.round(config.count * difficultyCurve[0]);
+                const hardCount = Math.round(config.count * difficultyCurve[2]);
+                const mediumCount = config.count - easyCount - hardCount;
+
+                difficultyQueue.push(...Array(easyCount).fill(Math.max(1, baseLevel-1)));
+                difficultyQueue.push(...Array(mediumCount).fill(baseLevel));
+                difficultyQueue.push(...Array(hardCount).fill(Math.min(5, baseLevel+1)));
+                
+                for (let i = problemQueue.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [problemQueue[i], problemQueue[j]] = [problemQueue[j], problemQueue[i]]; }
+                for (let i = difficultyQueue.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [difficultyQueue[i], difficultyQueue[j]] = [difficultyQueue[j], difficultyQueue[i]]; }
+                
+                const problems = problemQueue.map((topicKey, idx) => {
+                    const level = difficultyQueue[idx] || baseLevel;
+                    try {
+                        const generator = this.topicsCatalog[topicKey].make;
+                        if (typeof generator !== 'function') {
+                           throw new Error(`Generator for ${topicKey} is not a function.`);
+                        }
+                        const problem = generator(rng, level);
+                        if(!problem || !problem.text || !problem.answer) throw new Error("Problem generator returned invalid object.");
+                        problem.topic = this.topicsCatalog[topicKey].label;
+                        problem.number = idx + 1;
+                        return problem;
+                    } catch (e) {
+                        console.error(`Error generating problem for topic "${topicKey}". Falling back.`, e);
+                        const problem = problemGenerators.makeArithmetic(rng, 1);
+                        problem.topic = 'Fallback Arithmetic';
+                        problem.number = idx + 1;
+                        return problem;
+                    }
+                });
+                
+                return problems;
+            }
+        });
+        
+        class MathSageApp {
+            constructor() {
+                this.state = {}; this.isGenerating = false;
+                this.dom = { 
+                    menu: document.getElementById('settings-menu'), 
+                    backdrop: document.getElementById('menu-backdrop'), 
+                    form: document.getElementById('controls-form'), 
+                    sheetContainer: document.getElementById('sheet-container'), 
+                    watermarkContainer: document.getElementById('watermark-container'), 
+                    generateBtn: document.getElementById('btn-generate'), 
+                    themeBtn: document.getElementById('btn-theme'), 
+                    resetBtn: document.getElementById('btn-reset'), 
+                    loader: { 
+                        overlay: document.getElementById('loader-overlay'), 
+                        text: document.getElementById('loader-text'), 
+                        progress: document.getElementById('loader-progress') 
+                    },
+                    formElements: {}
+                };
+            }
+            init() { this.loadState(); this.setupEventListeners(); this.applyTheme(localStorage.getItem('mathsage-theme') || 'light'); this.renderFormControls(); }
+            showLoader(text='Processing...'){this.dom.loader.text.textContent=text;this.dom.loader.progress.style.width='0%';this.dom.loader.overlay.classList.remove('hidden');this.dom.loader.overlay.classList.add('flex');}
+            updateLoader(p,text){if(p!==null)this.dom.loader.progress.style.width=`${p}%`;if(text)this.dom.loader.text.textContent=text;}
+            hideLoader(){setTimeout(()=>{this.dom.loader.overlay.classList.add('hidden');this.dom.loader.overlay.classList.remove('flex');},500);}
+            loadState() { try { const s = localStorage.getItem('iit-jee-math-state-v5'); this.state = s ? JSON.parse(s) : JSON.parse(JSON.stringify(defaultConfig)); } catch { this.state = JSON.parse(JSON.stringify(defaultConfig)); } }
+            saveState() { this.updateStateFromUI(); localStorage.setItem('iit-jee-math-state-v5', JSON.stringify(this.state)); }
+            updateStateFromUI() {
+                const state = { topics: {} };
+                this.dom.form.querySelectorAll("[data-config]").forEach(el => { const key = el.dataset.config; const type = el.dataset.type; if (type === 'boolean') state[key] = el.checked; else if (type === 'number') state[key] = Number(el.value); else state[key] = el.value; });
+                Object.keys(ProblemLibrary.topicsCatalog).forEach(key => { state.topics[key] = { on: this.dom.form.querySelector(`#topic-${key}`)?.checked || false, w: Number(this.dom.form.querySelector(`#topic-w-${key}`)?.value) || 1 }; });
+                this.state = state;
+            }
+            updateUIFromState() { this.dom.form.querySelectorAll("[data-config]").forEach(el=>{const k=el.dataset.config;if(this.state[k]===undefined)return;const t=el.dataset.type;if(t==='boolean')el.checked=this.state[k];else el.value=this.state[k];});Object.entries(this.state.topics).forEach(([k,v])=>{const chk=this.dom.form.querySelector(`#topic-${k}`);const sld=this.dom.form.querySelector(`#topic-w-${k}`);const bdg=this.dom.form.querySelector(`#topic-badge-${k}`);if(chk)chk.checked=v.on;if(sld)sld.value=v.w;if(bdg)bdg.textContent=v.w;}); }
+            setupEventListeners() {
+                document.getElementById('open-menu-btn').addEventListener('click', () => this.toggleMenu(true));
+                document.getElementById('open-menu-welcome').addEventListener('click', () => this.toggleMenu(true));
+                document.getElementById('close-menu-btn').addEventListener('click', () => this.toggleMenu(false));
+                this.dom.backdrop.addEventListener('click', () => this.toggleMenu(false));
+                this.dom.generateBtn.addEventListener('click', () => this.handleGenerate());
+                this.dom.resetBtn.addEventListener('click',()=>{const b=this.dom.resetBtn;if(b.dataset.confirming){this.state=JSON.parse(JSON.stringify(defaultConfig));this.updateUIFromState();this.saveState();b.textContent="Reset to Defaults";delete b.dataset.confirming;}else{b.textContent="Are you sure? Click again.";b.dataset.confirming="true";setTimeout(()=>{b.textContent="Reset to Defaults";delete b.dataset.confirming;},3000);}});
+                document.getElementById('btn-print').addEventListener('click', () => { const isDark = document.documentElement.classList.contains('dark'); if (isDark) { document.documentElement.classList.remove('dark'); } setTimeout(() => { window.print(); if (isDark) { document.documentElement.classList.add('dark'); } }, 100); });
+                document.getElementById('btn-toggle-answers').addEventListener('click',(e)=>{this.dom.sheetContainer.querySelectorAll('.answer-key').forEach(el=>el.classList.toggle('hidden'));e.currentTarget.classList.toggle('text-[var(--color-primary)]');e.currentTarget.classList.toggle('bg-[var(--color-primary)]/10');});
+                this.dom.themeBtn.addEventListener('click', () => { const newTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark'; this.applyTheme(newTheme); });
+            }
+            toggleMenu(open) { if (open) { this.dom.backdrop.classList.remove('hidden'); this.dom.menu.classList.remove('-translate-x-full'); } else { this.dom.backdrop.classList.add('hidden'); this.dom.menu.classList.add('-translate-x-full'); } }
+            applyTheme(theme) {
+                if (theme === 'dark') { document.documentElement.classList.add('dark'); } else { document.documentElement.classList.remove('dark'); }
+                this.dom.themeBtn.innerHTML = theme === 'dark' ? `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>` : `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>`;
+                localStorage.setItem('mathsage-theme', theme);
+            }
+            async handleGenerate() {
+                if(this.isGenerating) return;
+                this.isGenerating = true;
+                this.dom.generateBtn.disabled = true;
+                this.showLoader('Generating Worksheet...');
+                await new Promise(r => setTimeout(r, 50));
+
+                this.updateStateFromUI();
+                const runConfig = JSON.parse(JSON.stringify(this.state));
+                                
+                this.saveState(); 
+                await this.renderAll(runConfig);
+                
+                this.toggleMenu(false);
+                this.isGenerating = false;
+                this.dom.generateBtn.disabled = false;
+            }
+            async renderAll(config) {
+                this.updateLoader(10, 'Preparing...');
+                this.dom.sheetContainer.innerHTML = ""; this.dom.watermarkContainer.innerHTML = '';
+                if (config.watermarkText) { Array.from({length: 12}).forEach(()=>{const i=document.createElement('div');i.className='watermark-item absolute -translate-x-1/2 -translate-y-1/2 opacity-[0.04] dark:opacity-[0.02] text-7xl lg:text-8xl font-black text-slate-500 dark:text-slate-400 whitespace-nowrap -rotate-[35deg]';i.textContent=config.watermarkText;i.style.top=`${Utils.randFloat(Math.random,-10,110)}%`;i.style.left=`${Utils.randFloat(Math.random,-10,110)}%`;this.dom.watermarkContainer.appendChild(i);}); }
+                
+                for (let i = 0; i < config.variants; i++) {
+                    const seedStr = config.seed ? `${config.seed}:${i}` : String(Date.now() + i + Math.random());
+                    const rng = Utils.seeded(seedStr);
+                    
+                    const progress = 10 + (80 / config.variants) * (i + 1);
+                    this.updateLoader(progress, `Generating Variant ${i + 1}...`);
+                    
+                    const problems = ProblemLibrary.generateProblems(config, rng);
+
+                    const title = config.variants > 1 ? `${config.title} &mdash; Variant ${String.fromCharCode(65 + i)}` : config.title;
+                    const sheetWrapper = document.createElement("div"); sheetWrapper.className = "mb-8";
+                    sheetWrapper.innerHTML = this.renderWorksheetHTML(title, config, problems) + (config.includeKey ? this.renderAnswerKeyHTML(problems) : "");
+                    this.dom.sheetContainer.appendChild(sheetWrapper);
+                    
+                    if (i === 0 && this.dom.formElements.seedInput) {
+                        this.dom.formElements.seedInput.value = seedStr.split(':')[0];
+                        this.state.seed = seedStr.split(':')[0];
+                    }
+                }
+
+                this.updateLoader(95, 'Rendering Math...'); await new Promise(r => setTimeout(r, 20));
+                if (window.katex) { this.dom.sheetContainer.querySelectorAll('.math-inline, .math-display').forEach(el => { try { katex.render(el.textContent, el, { throwOnError: false, displayMode: el.classList.contains('math-display'), trust: true }); } catch (e) { console.error("KaTeX rendering error:", e); el.textContent = `[Render Error] ${el.textContent}`} }); }
+                this.updateLoader(100, 'Complete!'); this.hideLoader();
+            }
+            renderWorksheetHTML(title, config, problems) {
+                const problemsHTML = problems.map(p=>`<li class="problem flex mb-6 text-lg break-inside-avoid"><span class="font-bold text-[var(--color-primary)] w-10 text-right pr-4 shrink-0">${p.number}.</span><div class="problem-content flex-1">${p.text.map(pt=>pt.type==='math'?`<span class="math-inline">${pt.value}</span>`:`<span>${pt.value}</span>`).join('')}</div></li>`).join('');
+                return `<div class="sheet-wrapper bg-[var(--color-surface)] rounded-2xl shadow-sm p-8 md:p-12 lg:p-16 border border-[var(--color-border)]"><h2 class="text-3xl lg:text-4xl font-extrabold text-[var(--color-text-primary)] tracking-tight mb-8">${title}</h2><ol class="problem-list list-none p-0 m-0 ${config.twoColumns?'two-col-layout':''}">${problemsHTML}</ol></div>`;
+            }
+            renderAnswerKeyHTML(problems) {
+                const renderStepText = (text) => text.replace(/\$(.*?)\$/g, (m, p1) => `<span class="math-inline">${p1}</span>`);
+                const problemsHTML = problems.map(p => {
+                    const stepsHtml = (p.steps || []).map((step, idx) => `<div class="mb-2"><strong class="text-sm text-[var(--color-text-secondary)]">Step ${idx + 1}:</strong> ${renderStepText(step.text)}<div class="math-display text-left pl-4 py-1">${step.formula}</div></div>`).join('');
+                    return `<li class="problem flex mb-8 break-inside-avoid"><span class="font-bold text-[var(--color-primary)] w-10 text-right pr-4 shrink-0">${p.number}.</span><div class="problem-content flex-1"><div class="font-medium mb-2">${p.text.map(pt=>pt.type==='math'?`<span class="math-inline">${pt.value}</span>`:`<span>${pt.value}</span>`).join('')}</div><div class="text-sm bg-[var(--color-highlight-bg)] border border-[var(--color-border)] rounded-lg p-3">${stepsHtml}<div class="mt-2 pt-2 border-t border-[var(--color-border)] text-right"><strong class="text-[var(--color-success)]">Answer: <span class="math-inline">${p.answer}</span></strong></div></div></div></li>`;
+                }).join('');
+                return `<div class="sheet-wrapper answer-key hidden bg-[var(--color-surface)] rounded-2xl shadow-sm p-8 md:p-12 lg:p-16 border border-[var(--color-border)] mt-8"><h3 class="text-3xl font-extrabold text-[var(--color-text-primary)] tracking-tight mb-8">Answer Key & Solutions</h3><ol class="problem-list list-none p-0 m-0">${problemsHTML}</ol></div>`;
+            }
+            renderFormControls() {
+                const topicCategories = {};
+                Object.entries(ProblemLibrary.topicsCatalog).forEach(([key, topic]) => { 
+                    if (!topicCategories[topic.cat]) {
+                        topicCategories[topic.cat] = [];
+                    }
+                    topicCategories[topic.cat].push({key, topic});
+                });
+                const categoryOrder = [
+                    'Number System', 'Algebra', 'Commercial Mathematics', 'Geometry', 
+                    'Mensuration', 'Statistics', 'Sets', 'Co-ordinate Geometry', 'Trigonometry'
+                ];
+                const topicControlsHTML = categoryOrder.map(cat => {
+                    if (!topicCategories[cat]) return '';
+                    const topics = topicCategories[cat];
+                    const topicHTML = topics.map(({key, topic}) => `<div>${this.renderToggle(key, topic.label, true)}<div class="flex items-center gap-2 mt-1 pl-10"><input type="range" id="topic-w-${key}" min="1" max="5" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-600" style="accent-color: var(--color-primary);"><span id="topic-badge-${key}" class="text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200 rounded-full w-6 h-6 flex items-center justify-center">${this.state.topics[key]?.w||1}</span></div></div>`).join('');
+                    return `<div class="pt-2"><h4 class="text-xs font-bold uppercase text-[var(--color-text-muted)] tracking-wider mb-2">${cat}</h4><div class="space-y-3">${topicHTML}</div></div>`;
+                }).join('');
+                
+                const fullAccordionHTML = [
+                    { title: 'Worksheet Setup', open: true, controls: `<div><label for="title" class="text-sm font-medium text-[var(--color-text-secondary)]">Worksheet Title</label><input id="title" type="text" data-config="title" class="mt-1 block w-full px-3 py-2 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-md text-sm shadow-sm placeholder-slate-400 focus:outline-none focus:border-[var(--color-primary)] focus:ring-1 focus:ring-[var(--color-primary)]"></div><div class="grid grid-cols-2 gap-4"><div><label for="count" class="text-sm font-medium text-[var(--color-text-secondary)]">Problems</label><input id="count" type="number" min="1" max="100" data-config="count" data-type="number" class="mt-1 block w-full px-3 py-2 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-md text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-[var(--color-primary)]"></div><div><label for="variants" class="text-sm font-medium text-[var(--color-text-secondary)]">Variants</label><input id="variants" type="number" min="1" max="10" data-config="variants" data-type="number" class="mt-1 block w-full px-3 py-2 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-md text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-[var(--color-primary)]"></div></div><div><label for="difficulty" class="text-sm font-medium text-[var(--color-text-secondary)]">Difficulty</label><select id="difficulty" data-config="difficulty" data-type="number" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-[var(--color-border)] bg-[var(--color-surface)] focus:outline-none focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] sm:text-sm rounded-md"><option value="1">1 - Foundational</option><option value="2">2 - Core Concepts</option><option value="3">3 - Advanced</option><option value="4">4 - Expert</option><option value="5">5 - Mastery</option></select></div>` },
+                    { title: 'Layout & Appearance', controls: `<div class="space-y-3"><label class="text-sm font-medium text-[var(--color-text-secondary)]">Layout Options</label>${this.renderToggle('includeKey', 'Include Answer Key')}${this.renderToggle('twoColumns', 'Use Two-Column Layout')}</div><div><label for="watermarkText" class="text-sm font-medium text-[var(--color-text-secondary)]">Custom Watermark</label><input id="watermarkText" type="text" data-config="watermarkText" placeholder="e.g., 'Confidential'" class="mt-1 block w-full px-3 py-2 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-md text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-[var(--color-primary)]"></div>` },
+                    { title: 'Math Topics (from S. Chand Class 8)', open: true, header: `<button id="toggle-all-topics" class="text-xs font-medium text-[var(--color-primary)] hover:underline">Select / Deselect All</button>`, controls: topicControlsHTML },
+                    { title: 'Advanced', controls: `<div><label for="seed" class="text-sm font-medium text-[var(--color-text-secondary)]">Generation Seed</label><div class="mt-1 relative rounded-md shadow-sm"><input type="text" id="seed" data-config="seed" class="block w-full px-3 py-2 pr-20 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-[var(--color-primary)]" placeholder="Leave empty for random"><div class="absolute inset-y-0 right-0 flex items-center pr-1.5 gap-1"><button id="btn-copy-seed" type="button" class="p-1.5 rounded text-slate-500 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" title="Copy Seed"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button><button id="btn-clear-seed" type="button" class="p-1.5 rounded text-slate-500 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" title="Clear Seed"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></div></div><p class="mt-2 text-xs text-[var(--color-text-muted)]">To re-run a specific worksheet, paste its seed here and click Generate.</p></div>` }
+                ].map(item => `<details class="group border-b border-[var(--color-border)]" ${item.open?'open':''}><summary class="flex items-center justify-between py-3 cursor-pointer list-none"><span class="font-semibold text-[var(--color-text-primary)]">${item.title}</span><div class="flex items-center gap-4">${item.header || ''}<svg class="w-5 h-5 text-[var(--color-text-secondary)] group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></div></summary><div class="pb-4 space-y-4">${item.controls}</div></details>`).join('');
+                this.dom.form.innerHTML = fullAccordionHTML;
+                
+                this.dom.formElements.seedInput = this.dom.form.querySelector('#seed');
+                this.dom.formElements.copySeedBtn = this.dom.form.querySelector('#btn-copy-seed');
+                this.dom.formElements.clearSeedBtn = this.dom.form.querySelector('#btn-clear-seed');
+                this.dom.formElements.toggleTopicsBtn = this.dom.form.querySelector('#toggle-all-topics');
+                
+                this.updateUIFromState(); this.addDynamicEventListeners();
+            }
+            renderToggle(id, label, isTopic = false) {
+                 const finalId = isTopic ? `topic-${id}` : id;
+                 const configAttr = isTopic ? '' : `data-config="${id}" data-type="boolean"`;
+                 return `<label for="${finalId}" class="flex items-center cursor-pointer"><div class="relative"><input type="checkbox" id="${finalId}" class="sr-only toggle-checkbox" ${configAttr}><div class="block bg-gray-200 dark:bg-gray-600 w-11 h-6 rounded-full toggle-label transition-colors"></div><div style="transform: translateX(0.25rem); transition: transform 0.2s ease-in-out;" class="dot absolute left-0 top-1 bg-white w-4 h-4 rounded-full"></div></div><div class="ml-3 text-sm font-medium text-[var(--color-text-secondary)]">${label}</div></label><style>#${finalId}:checked ~ .dot { transform: translateX(1.25rem); } #${finalId}:checked + div > .toggle-label { background-color: var(--color-primary); }</style>`;
+            }
+            addDynamicEventListeners() {
+                this.dom.form.querySelectorAll('input[type="range"]').forEach(slider => { slider.addEventListener('input', (e) => { const badge = e.target.nextElementSibling; if (badge) badge.textContent = e.target.value; }); });
+                
+                if (this.dom.formElements.copySeedBtn) {
+                    const originalCopyHTML = this.dom.formElements.copySeedBtn.innerHTML;
+                    this.dom.formElements.copySeedBtn.addEventListener('click', (e) => {
+                        const seedInput = this.dom.formElements.seedInput;
+                        const btn = e.currentTarget;
+                        if(seedInput && seedInput.value) {
+                            // Use the 'copy' command as a fallback for iframe restrictions
+                            try {
+                                seedInput.select();
+                                document.execCommand('copy');
+                                btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-green-500"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+                            } catch (err) {
+                                console.error('Clipboard copy failed:', err);
+                                navigator.clipboard.writeText(seedInput.value).then(() => {
+                                    btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-green-500"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+                                }).catch(console.error);
+                            }
+                            window.getSelection().removeAllRanges(); // Deselect text
+                            setTimeout(() => { btn.innerHTML = originalCopyHTML; }, 2000);
+                        }
+                    });
+                }
+
+                if (this.dom.formElements.clearSeedBtn) {
+                    this.dom.formElements.clearSeedBtn.addEventListener('click', () => {
+                        if (this.dom.formElements.seedInput) {
+                            this.dom.formElements.seedInput.value = '';
+                            this.updateStateFromUI();
+                            this.saveState();
+                        }
+                    });
+                }
+
+                if(this.dom.formElements.toggleTopicsBtn) {
+                    this.dom.formElements.toggleTopicsBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const topicCheckboxes = this.dom.form.querySelectorAll('input[type="checkbox"][id^="topic-"]');
+                        const shouldSelectAll = ![...topicCheckboxes].every(cb => cb.checked);
+                        topicCheckboxes.forEach(cb => cb.checked = shouldSelectAll);
+                    });
+                }
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => { new MathSageApp().init(); });
+    </script>
+</body>
+</html>
+
